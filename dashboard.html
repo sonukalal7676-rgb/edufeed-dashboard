@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>EduFeed Atomic Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+font-family: Arial;
+background:#0f172a;
+color:white;
+margin:0;
+padding:20px;
+}
+
+h1{
+color:#38bdf8;
+}
+
+.dashboard{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+margin-top:20px;
+}
+
+.card{
+background:#1e293b;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+
+.metric{
+font-size:28px;
+color:#10b981;
+}
+
+.topic{
+background:#334155;
+padding:6px 10px;
+margin:5px;
+display:inline-block;
+border-radius:6px;
+}
+
+.insight{
+color:#cbd5f5;
+line-height:1.6;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>EduFeed Student Feedback Dashboard</h1>
+
+<div class="card">
+Total Feedback Analyzed
+<div class="metric">5000</div>
+</div>
+
+<div class="dashboard">
+
+<div class="card">
+<h3>Sentiment Distribution</h3>
+<canvas id="sentimentChart"></canvas>
+</div>
+
+<div class="card">
+<h3>Top Feedback Topics</h3>
+
+<div class="topic">Assignments</div>
+<div class="topic">Lecture Pace</div>
+<div class="topic">Teaching Style</div>
+<div class="topic">Labs</div>
+<div class="topic">Exams</div>
+
+</div>
+
+<div class="card">
+<h3>Word Cloud</h3>
+
+<p style="font-size:18px;">
+assignment lecture clear helpful fast difficult lab practical
+</p>
+
+</div>
+
+<div class="card">
+<h3>AI Insight</h3>
+
+<p class="insight">
+Most students appreciate the clarity of teaching.  
+However, assignments are considered difficult and lecture pace is slightly fast.  
+Recommendation: provide step-by-step examples and additional practice material.
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+const ctx = document.getElementById('sentimentChart');
+
+new Chart(ctx, {
+type: 'pie',
+data: {
+labels: ['Positive', 'Neutral', 'Negative'],
+datasets: [{
+data: [62,20,18],
+backgroundColor:[
+'#10b981',
+'#f59e0b',
+'#ef4444'
+]
+}]
+}
+});
+
+</script>
+
+</body>
+</html>
